@@ -25,6 +25,7 @@
 #include <QComboBox>
 #include <QPushButton>
 #include <QCheckBox>
+#include <QSpinBox>
 #include <QToolButton>
 #include <QVBoxLayout>
 #include <QHBoxLayout>
@@ -124,10 +125,14 @@ class CrawlerWidget : public QSplitter,
     // Sent up when the current line number is updated
     void updateLineNumber( int line );
 
+    void crLineDblClicked();
+
     // "auto-refresh" check has been changed
     void searchRefreshChanged( int state );
     // "ignore case" check has been changed
     void ignoreCaseChanged( int state );
+    // "range" check has been changed
+    void searchRangeChanged( int state);
 
     // Sent when the data status (whether new not seen data are
     // available) has changed
@@ -156,6 +161,10 @@ class CrawlerWidget : public QSplitter,
     // Mark a line that has been clicked on the filtered (bottom) view.
     void markLineFromFiltered( qint64 line );
 
+    void mainDblCkickHandler();
+    void filteredDblCkickHandler();
+
+
     void loadingFinishedHandler( LoadingStatus status );
     // Manages the info lines to inform the user the file has changed.
     void fileChangedHandler( LogData::MonitoredFileStatus );
@@ -165,6 +174,9 @@ class CrawlerWidget : public QSplitter,
 
     // Called when the checkbox for search auto-refresh is changed
     void searchRefreshChangedHandler( int state );
+
+    // Called when the checkbox for search lines range is changed
+    void searchRangeChangeHandler( int state );
 
     // Called when the text on the search line is modified
     void searchTextChangeHandler();
@@ -239,6 +251,8 @@ class CrawlerWidget : public QSplitter,
     QWidget*        bottomWindow;
     QLabel*         searchLabel;
     QComboBox*      searchLineEdit;
+    QSpinBox*       searchFromEdit;
+    QSpinBox*       searchUpToEdit;
     QToolButton*    searchButton;
     QToolButton*    stopButton;
     FilteredView*   filteredView;
@@ -246,6 +260,7 @@ class CrawlerWidget : public QSplitter,
     InfoLine*       searchInfoLine;
     QCheckBox*      ignoreCaseCheck;
     QCheckBox*      searchRefreshCheck;
+    QCheckBox*      searchRangehCheck;
     OverviewWidget* overviewWidget_;
 
     QVBoxLayout*    bottomMainLayout;

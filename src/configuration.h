@@ -69,6 +69,12 @@ class Configuration : public Persistable {
     void setLoadLastSession( bool enabled )
     { loadLastSession_ = enabled; }
 
+    // Dark theme
+    bool isDarkTheme() const
+    { return darkTheme_; }
+    void setDarkTheme( bool dark )
+    { darkTheme_ = dark; }
+
     // View settings
     bool isOverviewVisible() const
     { return overviewVisible_; }
@@ -111,6 +117,7 @@ class Configuration : public Persistable {
     bool overviewVisible_;
     bool lineNumbersVisibleInMain_;
     bool lineNumbersVisibleInFiltered_;
+    bool darkTheme_;
 
     // Default settings for new views
     bool searchAutoRefresh_;

@@ -169,6 +169,22 @@
         </widget>
        </item>
        <item>
+        <widget class="QGroupBox" name="appearanceBox">
+         <property name="title">
+          <string>Appearance</string>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayout_7">
+          <item>
+           <widget class="QCheckBox" name="darkThemeCheckBox">
+            <property name="text">
+             <string>Dark theme (requires restart)</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
         <spacer name="verticalSpacer">
          <property name="orientation">
           <enum>Qt::Vertical</enum>

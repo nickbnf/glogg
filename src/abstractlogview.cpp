@@ -1439,7 +1439,6 @@ void AbstractLogView::drawTextArea( QPaintDevice* paint_device, int32_t )
         Persistent<FilterSet>( "filterSet" );
     QColor foreColor, backColor;
 
-    static const QBrush normalBulletBrush = QBrush( Qt::white );
     static const QBrush matchBulletBrush = QBrush( Qt::red );
     static const QBrush markBrush = QBrush( "dodgerblue" );
 
@@ -1471,7 +1470,7 @@ void AbstractLogView::drawTextArea( QPaintDevice* paint_device, int32_t )
     painter.setPen(palette.color(QPalette::Text));
     painter.fillRect( 0, 0,
                       BULLET_AREA_WIDTH, paintDeviceHeight,
-                      Qt::darkGray );
+                      palette.color( QPalette::Mid ) );
 
     // Column at which the content should start (pixels)
     qreal contentStartPosX = BULLET_AREA_WIDTH + SEPARATOR_WIDTH;
@@ -1499,7 +1498,7 @@ void AbstractLogView::drawTextArea( QPaintDevice* paint_device, int32_t )
         */
         painter.fillRect( contentStartPosX - SEPARATOR_WIDTH, 0,
                           lineNumberAreaWidth + SEPARATOR_WIDTH, paintDeviceHeight,
-                          Qt::lightGray );
+                          palette.color( QPalette::AlternateBase ) );
 
         // Update for drawing the actual text
         contentStartPosX += lineNumberAreaWidth;
@@ -1507,7 +1506,7 @@ void AbstractLogView::drawTextArea( QPaintDevice* paint_device, int32_t )
     else {
         painter.fillRect( contentStartPosX - SEPARATOR_WIDTH, 0,
                           SEPARATOR_WIDTH + 1, paintDeviceHeight,
-                          Qt::lightGray );
+                          palette.color( QPalette::AlternateBase ) );
         // contentStartPosX += SEPARATOR_WIDTH;
     }
 
@@ -1602,10 +1601,8 @@ void AbstractLogView::drawTextArea( QPaintDevice* paint_device, int32_t )
                         back = backColor;
                         break;
                     case LineChunk::Highlighted:
-                        fore = QColor( "black" );
-                        back = QColor( "yellow" );
-                        // fore = highlightForeColor;
-                        // back = highlightBackColor;
+                        fore = palette.color( QPalette::HighlightedText );
+                        back = palette.color( QPalette::Highlight ).lighter( 130 );
                         break;
                     case LineChunk::Selected:
                         fore = palette.color( QPalette::HighlightedText ),
@@ -1659,7 +1656,7 @@ void AbstractLogView::drawTextArea( QPaintDevice* paint_device, int32_t )
             if ( lineType( line_index ) == Match )
                 painter.setBrush( matchBulletBrush );
             else
-                painter.setBrush( normalBulletBrush );
+                painter.setBrush( palette.color( QPalette::Light ) );
             painter.drawEllipse( middleXLine - circleSize,
                     middleYLine - circleSize,
                     circleSize * 2, circleSize * 2 );
@@ -1697,7 +1694,10 @@ QPixmap AbstractLogView::drawPullToFollowBar( int width, float pixel_ratio )
 
     QPainter painter( &pixmap );
     painter.setPen( QPen( QColor( 0, 0, 0, 0 ) ) );
-    painter.setBrush( QBrush( QColor( "lightyellow" ) ) );
+    // Use a semi-transparent tint over the background so it looks right in both themes
+    QColor tint = this->palette().color( QPalette::Highlight );
+    tint.setAlpha( 40 );
+    painter.setBrush( QBrush( tint ) );
 
     for ( int i = 0; i < nbBars; ++i ) {
         QPoint points[4] = {

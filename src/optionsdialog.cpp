@@ -176,6 +176,10 @@ void OptionsDialog::updateDialogFromConfig()
 
     // Last session
     loadLastSessionCheckBox->setChecked( config->loadLastSession() );
+
+    // Dark theme
+    darkThemeCheckBox->setChecked( config->isDarkTheme() );
+    LOG(logDEBUG) << "OptionsDialog: darkTheme=" << config->isDarkTheme();
 }
 
 //
@@ -224,6 +228,8 @@ void OptionsDialog::updateConfigFromDialog()
     config->setPollIntervalMs( poll_interval );
 
     config->setLoadLastSession( loadLastSessionCheckBox->isChecked() );
+    config->setDarkTheme( darkThemeCheckBox->isChecked() );
+    LOG(logDEBUG) << "OptionsDialog: saved darkTheme=" << darkThemeCheckBox->isChecked();
     emit optionsChanged();
 }
 

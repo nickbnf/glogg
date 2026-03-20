@@ -17,6 +17,7 @@
  * along with glogg.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+#include <QPalette>
 #include <QFileInfo>
 
 #include <memory>
@@ -250,6 +251,34 @@ int main(int argc, char *argv[])
 
     // FIXME: should be replaced by a two staged init of MainWindow
     GetPersistentInfo().retrieve( QString( "settings" ) );
+
+    {
+        std::shared_ptr<Configuration> cfg =
+            Persistent<Configuration>( "settings" );
+        if ( cfg->isDarkTheme() ) {
+            LOG(logINFO) << "Dark theme enabled, applying Fusion dark palette";
+            QApplication::setStyle( "Fusion" );
+            QPalette dark;
+            dark.setColor( QPalette::Window,          QColor( 53,  53,  53  ) );
+            dark.setColor( QPalette::WindowText,      Qt::white );
+            dark.setColor( QPalette::Base,            QColor( 25,  25,  25  ) );
+            dark.setColor( QPalette::AlternateBase,   QColor( 53,  53,  53  ) );
+            dark.setColor( QPalette::ToolTipBase,     Qt::black );
+            dark.setColor( QPalette::ToolTipText,     Qt::white );
+            dark.setColor( QPalette::Text,            Qt::white );
+            dark.setColor( QPalette::Button,          QColor( 53,  53,  53  ) );
+            dark.setColor( QPalette::ButtonText,      Qt::white );
+            dark.setColor( QPalette::BrightText,      Qt::red );
+            dark.setColor( QPalette::Link,            QColor( 42,  130, 218 ) );
+            dark.setColor( QPalette::Highlight,       QColor( 42,  130, 218 ) );
+            dark.setColor( QPalette::HighlightedText, Qt::black );
+            dark.setColor( QPalette::Mid,             QColor( 70,  70,  70  ) );
+            dark.setColor( QPalette::Dark,            QColor( 35,  35,  35  ) );
+            dark.setColor( QPalette::Light,           QColor( 100, 100, 100 ) );
+            dark.setColor( QPalette::Shadow,          QColor( 20,  20,  20  ) );
+            qApp->setPalette( dark );
+        }
+    }
 
     std::unique_ptr<Session> session( new Session() );
     MainWindow mw( std::move( session ), externalCommunicator );
